@@ -62,8 +62,12 @@ exports.getHomePageBookController = async (req, res) => {
 exports.getBooksPageBookController = async (req, res) => {
     console.log("inside getBooksPageBookController");
     const loginUserMail = req.payload;
-    const searchKey = req.query.search;
-    const allbooks = await books.find({ sellerEmail: { $ne: loginUserMail }, title: { $regex: searchKey, $options: "i" } });
+    const searchKey = req.query.search || "";
+    const allbooks = await books.find({
+        sellerEmail: { $ne: loginUserMail },
+        status: "Approved",
+        title: { $regex: searchKey, $options: "i" },
+    });
     res.status(200).json(allbooks);
 };
 
